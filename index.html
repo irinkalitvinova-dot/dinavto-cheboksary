@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ДинАвто – кузовной ремонт и покраска в Чебоксарах</title>
+<meta name="description" content="Кузовной ремонт, рихтовка, сварка, покраска и ремонт бамперов в Чебоксарах. ДинАвто, ежедневно 9:00–18:00.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--panel:#24292E;--panel-2:#2E353B;--steel:#ECEEF0;--white:#F7F8F9;--red:#D9302A;--red-soft:#FF6B5E;--ink:#22303A;--muted:#5E6B76;--line:#CDD3D8;--wrap:1180px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 "Golos Text",system-ui,sans-serif;color:var(--ink);background:var(--steel);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid var(--red-soft);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 "Golos Text",sans-serif;text-decoration:none;border-radius:999px;padding:17px 26px;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background-color .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--red);color:#fff}
+.btn-main:hover{background:#E8453F}
+.btn-ghost{border-color:rgba(247,248,249,.45);color:var(--white)}
+.btn-ghost:hover{border-color:var(--white)}
+.btn svg{width:20px;height:20px;flex:none}
+
+.top{position:absolute;inset:0 0 auto 0;z-index:3}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--white);text-decoration:none;font:600 20px/1.1 Oswald,sans-serif}
+.logo img{width:38px;height:38px}
+.logo small{display:block;font:400 13px/1.2 "Golos Text",sans-serif;color:#AEB6BD}
+.top-phone{color:var(--white);font-weight:600;text-decoration:none;white-space:nowrap}
+
+/* первый экран */
+.hero{background:var(--panel);color:var(--white);min-height:min(100svh,800px);display:flex;align-items:center;padding:112px 0 56px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:52px;align-items:center;width:100%}
+.hero h1{font-size:clamp(34px,3.7vw,54px);margin-bottom:22px;color:#F4B63A}
+.hero-sub{font-size:18px;color:#D4D9DD;max-width:31em;margin-bottom:34px}
+.trust{list-style:none;display:grid;gap:20px}
+.trust li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
+.trust .ic{width:44px;height:44px;border-radius:12px;background:rgba(244,182,58,.14);display:grid;place-items:center;color:#F4B63A}
+.trust .ic svg{width:24px;height:24px}
+.trust b{display:block;font-weight:600;color:var(--white);line-height:1.3}
+.trust span{font-size:15px;color:#AEB6BD;line-height:1.4}
+.hero-photo .cmp{height:clamp(300px,calc(100svh - 230px),540px)}
+.hero-photo figcaption{margin-top:10px;font-size:14px;color:#AEB6BD}
+
+section{padding:72px 0}
+.sec-head{max-width:680px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:12px}
+.sec-head p{color:var(--muted)}
+
+/* до / после */
+#raboty{padding:44px 0 52px}
+.ba{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:30px;align-items:start}
+.cmp{position:relative;height:clamp(300px,calc(100svh - 295px),560px);border-radius:14px;overflow:hidden;background:var(--panel);touch-action:pan-y;user-select:none;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;margin-left:-1.5px;background:var(--red);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;box-shadow:0 2px 10px rgba(20,24,28,.35)}
+.cmp .tag{position:absolute;top:14px;padding:5px 12px;border-radius:999px;font:600 14px/1.2 "Golos Text",sans-serif;background:rgba(36,41,46,.82);color:var(--white)}
+.cmp .tag-do{left:14px}.cmp .tag-posle{right:14px;background:var(--red);color:#fff}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp-hint{margin-top:12px;font-size:15px;color:var(--muted)}
+.cases{list-style:none;display:flex;flex-direction:column;gap:2px}
+.cases button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:0;border-radius:10px;padding:6px 10px;font:inherit;color:var(--ink);cursor:pointer}
+.cases button:hover{background:rgba(255,255,255,.55)}
+.cases button[aria-pressed="true"]{background:var(--white)}
+.cases img{width:64px;height:48px;object-fit:cover;border-radius:6px;flex:none}
+.cases b{display:block;font-weight:600;font-size:16px}
+.cases button>span{min-width:0}
+.cases span span{display:block;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* плашка */
+.cta-band{background:var(--steel);color:var(--white);padding:8px 0 60px}
+.cta-grid{max-width:920px;background:var(--panel);border-radius:24px;padding:48px 56px;display:grid;justify-items:center;text-align:center;gap:18px}
+.cta-title{font:600 clamp(28px,3vw,40px)/1.15 Oswald,sans-serif}
+.cta-grid .hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.cta-hint{font-size:15px;color:#AEB6BD;max-width:34em}
+
+/* цены */
+.prices{background:var(--white)}
+.price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.price-row{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.price-row span{flex:1}
+.price-row small{display:block;font-size:14px;color:var(--muted)}
+.price-row b{font:600 22px/1 Oswald,sans-serif;white-space:nowrap}
+.price-note{margin-top:22px;font-size:15px;color:var(--muted)}
+
+/* отзывы */
+.rev-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:30px}
+.rev-head h2{font-size:clamp(32px,3.6vw,48px)}
+.rating{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--muted)}
+.rating b{font:600 34px/1 Oswald,sans-serif;color:var(--ink)}
+.stars{color:var(--red);letter-spacing:2px}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.revs blockquote{border-top:3px solid var(--red);padding-top:18px}
+.revs p{font-size:17px;margin-bottom:12px}
+.revs cite{font-style:normal;font-size:14px;color:var(--muted)}
+.rev-link{display:inline-block;margin-top:26px;font-weight:600;color:var(--ink)}
+
+/* канал */
+.channel{background:var(--panel);color:var(--white)}
+.channel-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:center}
+.channel-grid h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:14px}
+.channel-grid p{color:#C9D0D5;margin-bottom:14px}
+.quotes{list-style:none;margin:0 0 26px;display:grid;gap:8px}
+.quotes li{font-family:Oswald,sans-serif;font-size:21px;color:var(--red-soft)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shots img{aspect-ratio:1;height:auto;object-fit:cover;border-radius:8px;width:100%}
+
+/* заявка */
+.order{background:var(--white);color:var(--ink);padding:56px 0}
+.order-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.order h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:16px}
+.how{list-style:none;display:grid;gap:12px;margin:6px 0 18px}
+.how li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;color:#3B4650;font-size:16px;line-height:1.4}
+.how-ic{width:40px;height:40px;border-radius:50%;background:rgba(217,48,42,.1);display:grid;place-items:center;font-size:18px}
+.call-line{color:var(--muted)}
+.phone-big{font:600 24px/1.2 Oswald,sans-serif;color:var(--red);text-decoration:none;white-space:nowrap}
+form{background:var(--steel);border-radius:16px;padding:30px;display:grid;gap:16px}
+label{display:grid;gap:7px;font-size:15px;color:#3B4650;font-weight:500}
+input,select,textarea{font:inherit;font-weight:400;color:var(--ink);background:#fff;border:2px solid #D6DBDF;border-radius:10px;padding:13px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+textarea{min-height:84px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .btn{justify-content:center;width:100%}
+.form-note{font-size:14px;color:var(--muted)}
+.form-done{display:none;background:rgba(217,48,42,.08);border-left:3px solid var(--red);padding:12px 14px;border-radius:6px;color:var(--ink);font-size:15px}
+.form-done.show{display:block}
+
+/* карта */
+.map-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:44px;align-items:center}
+.map-info h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:18px}
+.map-info dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-bottom:26px}
+.map-info dt{font-weight:600}
+.map-info dd{color:#3B4650}
+.map-info dd a{font-weight:600;text-decoration:none}
+.map-box{border-radius:16px;overflow:hidden;background:#D9DEE2;height:clamp(300px,calc(100svh - 200px),460px)}
+.map-box iframe{width:100%;height:100%;border:0;display:block}
+
+/* контакты */
+.contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.contact-grid h3{font-size:22px;margin-bottom:8px}
+.contact-grid p{color:#3B4650}
+.contact-grid a{font-weight:600;text-decoration:none}
+
+footer{background:var(--panel);color:#AEB6BD;padding:40px 0 34px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 40px;align-items:center}
+footer a{color:var(--white);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.foot-contacts{display:flex;flex-wrap:wrap;gap:8px 28px}
+.foot-by{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:18px;border-top:1px solid rgba(247,248,249,.12)}
+
+@media (max-width:960px){
+  .hero-grid,.ba,.channel-grid{grid-template-columns:1fr;gap:28px}
+  .cmp{height:auto;aspect-ratio:4/3}
+  .hero-photo .cmp{height:auto;aspect-ratio:4/3}
+  .cases{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:6px}
+  .cases li{flex:none}
+  .cases button{flex-direction:column;align-items:flex-start;gap:6px;width:136px;padding:8px}
+  .cases img{width:120px;height:90px}
+  .cases span span{display:none}
+  .price-grid{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr;gap:24px}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .order-grid,.map-grid{grid-template-columns:1fr;gap:28px}
+  .map-box{height:340px}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  section{padding:60px 0}
+  .top .wrap{height:64px}
+  .top-phone{font-size:15px}
+  .logo small{display:none}
+  .hero{padding:96px 0 44px}
+  .cta-grid{padding:32px 20px;border-radius:18px;margin:0 -4px}
+  .cta-grid .hero-actions{width:100%}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .contact-grid{grid-template-columns:1fr;gap:20px}
+  .form-row{grid-template-columns:1fr}
+  form{padding:22px}
+  .map-info dl{grid-template-columns:1fr;gap:2px}
+  .map-info dd{margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* цвета бренда для мокапа (элементов с этим классом на странице нет) */
+.v-page{--v-canvas:#ECEEF0;--v-surface:#F7F8F9;--v-ink:#22303A;--v-ink-soft:#5E6B76;--v-accent:#C42A24;--v-accent-ink:#FFFFFF;--v-font-display:Oswald,"Arial Narrow",sans-serif;--v-font-text:"Golos Text",system-ui,sans-serif;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ДинАвто – в начало"><img src="assets/logo.svg" alt=""><span>ДинАвто<small>Кузовной ремонт · Чебоксары</small></span></a>
+    <a class="top-phone" href="tel:+79199796348">+7 919 979-63-48</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 id="h1">Кузовной ремонт и покраска в Чебоксарах</h1>
+        <p class="hero-sub">Рихтовка, сварка, ремонт бамперов пайкой, покраска с переходом. Восстанавливаем детали без замены, где это возможно.</p>
+        <ul class="trust">
+          <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></svg></span><span><b>4,4 на Яндекс.Картах</b>27 оценок от клиентов</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/></svg></span><span><b>Каждый день 9:00–18:00</b>По предварительной записи</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span><b>Каждый ремонт – в фото</b>Выкладываем работы в Телеграм-канал</span></li>
+        </ul>
+      </div>
+      <figure class="hero-photo">
+        <div class="cmp" id="cmp-hero" style="--pos:100%">
+          <img src="assets/krasnyy-krossover-do.webp" alt="До: вмятина на заднем крыле красного кроссовера" width="960" height="720" fetchpriority="high">
+          <img class="after" src="assets/krasnyy-krossover-posle.webp" alt="После: крыло ровное, покрашено" width="960" height="720">
+          <span class="tag tag-do">До</span><span class="tag tag-posle">После</span>
+          <div class="handle"><span class="knob"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span></div>
+          <input type="range" min="0" max="100" value="100" aria-label="Сравнить до и после">
+        </div>
+        <figcaption>Заднее крыло кроссовера. Тяните кружок – увидите разницу.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="raboty" aria-labelledby="h-ba">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-ba">Работы до и после</h2>
+        <p>Двигайте ползунок, чтобы сравнить.</p>
+      </div>
+      <div class="ba">
+        <div>
+          <div class="cmp" id="cmp">
+            <img id="img-do" src="assets/siniy-nissan-do.webp" alt="До: царапины и вмятина на заднем крыле Nissan" width="960" height="720">
+            <img id="img-posle" class="after" src="assets/siniy-nissan-posle.webp" alt="После: крыло Nissan восстановлено" width="960" height="720">
+            <span class="tag tag-do">До</span><span class="tag tag-posle">После</span>
+            <div class="handle"><span class="knob"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span></div>
+            <input type="range" min="0" max="100" value="50" id="cmp-range" aria-label="Сравнить до и после">
+          </div>
+          <p class="cmp-hint" id="cmp-caption">«Скользящий удар, самое коварное, для ремонта»</p>
+        </div>
+        <ul class="cases" id="cases"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-label="Связаться с ДинАвто">
+    <div class="wrap cta-grid">
+      <p class="cta-title">Покажите повреждение – назовём цену</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="tel:+79199796348"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>Позвонить</a>
+        <a class="btn btn-ghost" href="#zayavka">Оставить заявку</a>
+      </div>
+      <p class="cta-hint">Сфотографируйте повреждение и отправьте через заявку – так проще назвать цену. Приезжайте с 9:00 до 18:00, лучше по записи.</p>
+    </div>
+  </section>
+
+  <section class="prices" id="ceny" aria-labelledby="h-prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-prices">Цены</h2>
+        <p>Ориентир – точная стоимость после осмотра. В цену входят работа, расходники и подбор краски.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-row"><span>Удаление вмятин без покраски<small>за вмятину от 1 см, крупнее – дороже</small></span><b>от 500 ₽</b></div>
+        <div class="price-row"><span>Пайка и покраска бампера</span><b>от 10 000 ₽</b></div>
+        <div class="price-row"><span>Зачистка ржавчины<small>любая кузовная деталь</small></span><b>от 10 000 ₽</b></div>
+        <div class="price-row"><span>Замена детали кузова<small>за элемент</small></span><b>от 10 000 ₽</b></div>
+        <div class="price-row"><span>Рихтовка, восстановление<small>за элемент</small></span><b>от 15 000 ₽</b></div>
+        <div class="price-row"><span>Стапель, геометрия, перекос кузова</span><b>от 10 000 ₽</b></div>
+        <div class="price-row"><span>Полная полировка</span><b>от 10 000 ₽</b></div>
+        <div class="price-row"><span>Полная покраска</span><b>от 150 000 ₽</b></div>
+      </div>
+      <p class="price-note">Оплата наличными, переводом, по СБП или безналом.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-rev">
+    <div class="wrap">
+      <div class="rev-head">
+        <h2 id="h-rev">Что пишут клиенты</h2>
+        <div class="rating"><b>4,4</b><span class="stars" aria-hidden="true">★★★★☆</span><span>27 оценок на Яндекс.Картах</span></div>
+      </div>
+      <div class="revs">
+        <blockquote><p>«Обратился с проблемой, которую в других сервисах отказывались решать из за трудоемкости процесса. Мастер все сделал аккуратно, цены приемлемые.»</p><cite>Андрей Новожилов</cite></blockquote>
+        <blockquote><p>«Спасибо Роману, быстро осмотрел, быстро сделал. Главное скорость работ не влияет на качество.»</p><cite>Andrei Smolentcev</cite></blockquote>
+        <blockquote><p>«Поцарапал бочину калины, восстановили все по высшему разряду, теперь как новая. Спасибо!»</p><cite>Фёдоров Сергей</cite></blockquote>
+      </div>
+      <a class="rev-link" href="https://yandex.ru/maps/org/dinavto/78367189043/reviews/" target="_blank" rel="noopener">Все отзывы на Яндекс.Картах</a>
+    </div>
+  </section>
+
+  <section class="channel" aria-labelledby="h-channel">
+    <div class="wrap channel-grid">
+      <div>
+        <h2 id="h-channel">Каждую неделю – новый ремонт в канале</h2>
+        <p>Фото до и после выкладываем в Телеграм. Как мы сами подписываем работы:</p>
+        <ul class="quotes">
+          <li>«Нет неизлечимых болячек!»</li>
+          <li>«Восстановили крыло без замены»</li>
+          <li>«Лечение прошло успешно»</li>
+        </ul>
+        <a class="btn btn-main" href="https://t.me/DinAvto21" target="_blank" rel="noopener">Смотреть канал</a>
+      </div>
+      <div class="shots">
+        <img src="assets/kanal-649_1.webp" alt="Капот и фара: до и после ремонта" loading="lazy" width="480" height="480">
+        <img src="assets/kanal-611_3.webp" alt="Синий кроссовер: задняя дверь до и после" loading="lazy" width="480" height="480">
+        <img src="assets/kanal-686_2.webp" alt="Белый фургон: арка до и после" loading="lazy" width="480" height="480">
+        <img src="assets/kanal-667_2.webp" alt="Порог тёмно-синей машины до и после" loading="lazy" width="480" height="480">
+        <img src="assets/kanal-590_2.webp" alt="Дверь в работе" loading="lazy" width="480" height="480">
+        <img src="assets/kanal-635_1.webp" alt="Готовая машина в боксе" loading="lazy" width="480" height="480">
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="zayavka" aria-labelledby="h-order">
+    <div class="wrap order-grid">
+      <div class="order-lead">
+        <h2 id="h-order">Заявка на ремонт</h2>
+        <ol class="how">
+          <li><span class="how-ic">✍️</span><span>Заполните поля и нажмите кнопку</span></li>
+          <li><span class="how-ic">💬</span><span>Откроется чат ДинАвто во ВКонтакте, текст заявки уже скопирован – вставьте его</span></li>
+          <li><span class="how-ic">📎</span><span>Прикрепите 1–3 фото повреждения – так проще назвать цену</span></li>
+        </ol>
+        <p class="call-line">Удобнее голосом? <a class="phone-big" href="tel:+79199796348">+7 919 979-63-48</a></p>
+      </div>
+      <form id="form" novalidate>
+        <div class="form-row">
+          <label>Марка и модель<input name="car" autocomplete="off" placeholder="Например, Lada Vesta" required></label>
+          <label>Что нужно
+            <select name="what">
+              <option>Вмятина, царапина</option><option>Ремонт или пайка бампера</option><option>Ржавчина, сварка</option><option>После ДТП</option><option>Покраска детали</option><option>Полировка</option><option>Другое</option>
+            </select>
+          </label>
+        </div>
+        <label>Коротко о повреждении (необязательно)<textarea name="note" placeholder="Например, вмятина на задней двери после парковки"></textarea></label>
+        <label>Ваш телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
+        <button class="btn btn-main" type="submit">Отправить заявку во ВКонтакте</button>
+        <p class="form-done" id="form-done" role="status"></p>
+        <p class="form-note">Заявка уходит только в ДинАвто. На сайте ничего не сохраняется.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="kontakty" aria-labelledby="h-contacts">
+    <div class="wrap map-grid">
+      <div class="map-info">
+        <h2 id="h-contacts">Как нас найти</h2>
+        <dl>
+          <dt>Адрес</dt><dd>Чебоксары, Северо-Западный район, бокс 43</dd>
+          <dt>Остановка</dt><dd>«Улица Академика Миначева» – 380 м пешком</dd>
+          <dt>Время</dt><dd>Ежедневно 9:00–18:00, по предварительной записи</dd>
+          <dt>Телефон</dt><dd><a href="tel:+79199796348">+7 919 979-63-48</a></dd>
+        </dl>
+        <a class="btn btn-main" href="https://yandex.ru/maps/?rtext=~56.131601%2C47.148727&rtt=auto" target="_blank" rel="noopener">Построить маршрут</a>
+      </div>
+      <div class="map-box">
+        <iframe title="ДинАвто на Яндекс.Картах" src="https://yandex.ru/map-widget/v1/?ll=47.148727%2C56.131601&z=16&pt=47.148727%2C56.131601%2Cpm2rdl&oid=78367189043&ol=biz" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-contacts">
+      <a href="tel:+79199796348">+7 919 979-63-48</a>
+      <a href="https://vk.ru/dinavto21" target="_blank" rel="noopener">ВКонтакте</a>
+      <a href="https://t.me/DinAvto21" target="_blank" rel="noopener">Телеграм-канал</a>
+      <span>Чебоксары</span>
+    </div>
+    <div class="foot-by">
+      <span>Сайт сделан студией «Мастер»</span>
+      <a href="https://irinamaster.com/">← Вернуться на главную</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hc = document.getElementById('cmp-hero'), hr = hc.querySelector('input');
+  let touched = false;
+  const setH = v => { hr.value = v; hc.style.setProperty('--pos', v + '%'); };
+  hr.addEventListener('input', () => { touched = true; hc.style.setProperty('--pos', hr.value + '%'); });
+  if (reduce) setH(50);
+  else setTimeout(() => {
+    const t0 = performance.now();
+    (function tick(t) {
+      if (touched) return;
+      const k = Math.min(1, (t - t0) / 1800), e = 1 - Math.pow(1 - k, 3);
+      setH(100 - 58 * e);
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  }, 700);
+
+  const cases = [
+    ['siniy-nissan', 'Nissan, заднее крыло', '«Скользящий удар, самое коварное, для ремонта»'],
+    ['cobalt', 'Chevrolet Cobalt', 'Задняя часть после удара'],
+    ['seroe-krylo', 'Заднее крыло', 'Вмятина на арке'],
+    ['belaya-dver', 'Белый седан', '«Ремонт очередного крыла, царапина с вмятиной»'],
+    ['duster', 'Renault Duster', 'Переднее крыло и дверь'],
+    ['krasnyy-krossover', 'Красный кроссовер', 'Заднее крыло у фонаря'],
+  ];
+  const list = document.getElementById('cases'), cmp = document.getElementById('cmp');
+  const imgDo = document.getElementById('img-do'), imgPosle = document.getElementById('img-posle');
+  const cap = document.getElementById('cmp-caption'), range = document.getElementById('cmp-range');
+  cases.forEach(([id, car, note], i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button" aria-pressed="${i === 0}"><img src="assets/${id}-do.webp" alt="" loading="lazy" width="64" height="48"><span><b>${car}</b><span>${note}</span></span></button>`;
+    li.querySelector('button').addEventListener('click', e => {
+      list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      e.currentTarget.setAttribute('aria-pressed', 'true');
+      imgDo.src = `assets/${id}-do.webp`; imgDo.alt = `До: ${car}`;
+      imgPosle.src = `assets/${id}-posle.webp`; imgPosle.alt = `После: ${car}`;
+      cap.textContent = note;
+      range.value = 50; cmp.style.setProperty('--pos', '50%');
+    });
+    list.appendChild(li);
+  });
+  range.addEventListener('input', () => cmp.style.setProperty('--pos', range.value + '%'));
+  const form = document.getElementById('form'), done = document.getElementById('form-done');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    if (!f.get('car').trim() || !f.get('phone').trim()) { done.textContent = 'Укажите марку машины и телефон – без них не получится ответить.'; done.classList.add('show'); return; }
+    const text = `Здравствуйте! Заявка с сайта.\nМашина: ${f.get('car')}\nЧто нужно: ${f.get('what')}\n${f.get('note') ? 'Подробнее: ' + f.get('note') + '\n' : ''}Телефон: ${f.get('phone')}\nФото прикладываю.`;
+    let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch (_) {}
+    done.textContent = copied ? 'Текст заявки скопирован. В открывшемся чате вставьте его и приложите фото.' : 'Откройте чат и напишите марку машины, что нужно и телефон. Приложите фото.';
+    done.classList.add('show');
+    window.open('https://vk.me/dinavto21', '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
