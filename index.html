@@ -324,7 +324,7 @@ footer a:hover{text-decoration:underline}
         <h2 id="h-order">Заявка на ремонт</h2>
         <ol class="how">
           <li><span class="how-ic">✍️</span><span>Заполните поля и нажмите кнопку</span></li>
-          <li><span class="how-ic">💬</span><span>Откроется чат ДинАвто во ВКонтакте, текст заявки уже скопирован – вставьте его</span></li>
+          <li><span class="how-ic">💬</span><span>Откроется WhatsApp ДинАвто, текст заявки уже вписан – просто отправьте</span></li>
           <li><span class="how-ic">📎</span><span>Прикрепите 1–3 фото повреждения – так проще назвать цену</span></li>
         </ol>
         <p class="call-line">Удобнее голосом? <a class="phone-big" href="tel:+79199796348">+7 919 979-63-48</a></p>
@@ -340,7 +340,7 @@ footer a:hover{text-decoration:underline}
         </div>
         <label>Коротко о повреждении (необязательно)<textarea name="note" placeholder="Например, вмятина на задней двери после парковки"></textarea></label>
         <label>Ваш телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
-        <button class="btn btn-main" type="submit">Отправить заявку во ВКонтакте</button>
+        <button class="btn btn-main" type="submit">Отправить заявку в WhatsApp</button>
         <p class="form-done" id="form-done" role="status"></p>
         <p class="form-note">Заявка уходит только в ДинАвто. На сайте ничего не сохраняется.</p>
       </form>
@@ -370,6 +370,7 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <div class="foot-contacts">
       <a href="tel:+79199796348">+7 919 979-63-48</a>
+      <a href="https://wa.me/79199796348" target="_blank" rel="noopener">Написать в WhatsApp</a>
       <a href="https://vk.ru/dinavto21" target="_blank" rel="noopener">ВКонтакте</a>
       <a href="https://t.me/DinAvto21" target="_blank" rel="noopener">Телеграм-канал</a>
       <span>Чебоксары</span>
@@ -431,9 +432,9 @@ footer a:hover{text-decoration:underline}
     if (!f.get('car').trim() || !f.get('phone').trim()) { done.textContent = 'Укажите марку машины и телефон – без них не получится ответить.'; done.classList.add('show'); return; }
     const text = `Здравствуйте! Заявка с сайта.\nМашина: ${f.get('car')}\nЧто нужно: ${f.get('what')}\n${f.get('note') ? 'Подробнее: ' + f.get('note') + '\n' : ''}Телефон: ${f.get('phone')}\nФото прикладываю.`;
     let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch (_) {}
-    done.textContent = copied ? 'Текст заявки скопирован. В открывшемся чате вставьте его и приложите фото.' : 'Откройте чат и напишите марку машины, что нужно и телефон. Приложите фото.';
+    done.textContent = 'Текст заявки уже в чате WhatsApp. Отправьте его и приложите фото.';
     done.classList.add('show');
-    window.open('https://vk.me/dinavto21', '_blank', 'noopener');
+    window.open('https://wa.me/79199796348?text=' + encodeURIComponent(text), '_blank', 'noopener');
   });
 })();
 </script>
